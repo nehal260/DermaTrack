@@ -1,0 +1,339 @@
+/* =============================================
+   DERMATRACK — environment.css
+   ============================================= */
+
+/* ─── HW STATUS BADGE ──────────────────────── */
+.hw-status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: 20px;
+  background: white;
+  border: 1px solid var(--border);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-mid);
+  box-shadow: var(--shadow-sm);
+  white-space: nowrap;
+}
+
+.hw-dot {
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  background: var(--text-light);
+  transition: background 0.4s;
+}
+
+.hw-dot.connected    { background: var(--success); animation: pulse-dot 2s infinite; }
+.hw-dot.disconnected { background: var(--danger); }
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%       { opacity: 0.6; transform: scale(0.85); }
+}
+
+/* ─── LAYOUT ────────────────────────────────── */
+.env-layout {
+  display: grid;
+  grid-template-columns: 1fr 300px;
+  gap: 24px;
+  padding: 28px 8%;
+  align-items: start;
+}
+
+.env-main    { display: flex; flex-direction: column; gap: 22px; }
+.env-sidebar { display: flex; flex-direction: column; gap: 20px; position: sticky; top: 90px; }
+
+/* ─── CARD ──────────────────────────────────── */
+.env-card {
+  background: white;
+  border-radius: var(--r-md);
+  padding: 24px;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--border);
+}
+
+.env-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border);
+}
+
+.env-card-header h3 {
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: var(--teal);
+}
+
+.last-update {
+  font-size: 11px;
+  color: var(--text-light);
+  font-weight: 500;
+}
+
+/* ─── READING CARDS ─────────────────────────── */
+.reading-cards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.reading-card {
+  background: white;
+  border-radius: var(--r-md);
+  padding: 22px 18px 18px;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--border);
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.2s;
+}
+
+.reading-card:hover { transform: translateY(-3px); }
+
+.reading-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+}
+
+.temp-card::before  { background: linear-gradient(90deg, #FF6B6B, #FF8E8E); }
+.humid-card::before { background: linear-gradient(90deg, #4ECDC4, #7FC8F8); }
+.heat-card::before  { background: linear-gradient(90deg, #F6AD55, #FC8181); }
+.risk-card::before  { background: linear-gradient(90deg, #48BB78, #F6AD55); }
+
+.reading-icon  { font-size: 28px; margin-bottom: 6px; }
+.reading-label {
+  font-size: 11px; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 0.6px; color: var(--text-light); margin-bottom: 6px;
+}
+
+.reading-value {
+  font-family: 'Playfair Display', serif;
+  font-size: 42px;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1;
+  margin-bottom: 2px;
+}
+
+.risk-value { font-size: 22px; padding-top: 10px; }
+
+.reading-unit {
+  font-size: 13px; color: var(--text-light); margin-bottom: 6px;
+}
+
+.reading-sub {
+  font-size: 11px; color: var(--text-light); margin-bottom: 10px; line-height: 1.4;
+}
+
+.reading-bar-track {
+  width: 100%;
+  height: 5px;
+  background: var(--cream-dark);
+  border-radius: 3px;
+  overflow: hidden;
+  margin-top: 6px;
+}
+
+.reading-bar-fill {
+  height: 100%;
+  border-radius: 3px;
+  transition: width 0.8s ease;
+}
+
+.temp-fill  { background: linear-gradient(90deg, #4ECDC4, #FF6B6B); }
+.humid-fill { background: linear-gradient(90deg, #A8DADC, #4ECDC4); }
+.heat-fill  { background: linear-gradient(90deg, #F6AD55, #FC8181); }
+
+/* Risk LED row */
+.risk-led-row {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.risk-led {
+  width: 14px; height: 14px;
+  border-radius: 50%;
+  opacity: 0.2;
+  transition: opacity 0.4s, box-shadow 0.4s;
+}
+
+.green-led  { background: #48BB78; }
+.yellow-led { background: #F6AD55; }
+.red-led    { background: #FC8181; }
+
+.risk-led.active {
+  opacity: 1;
+  box-shadow: 0 0 10px currentColor;
+}
+
+.green-led.active  { box-shadow: 0 0 10px #48BB78; }
+.yellow-led.active { box-shadow: 0 0 10px #F6AD55; }
+.red-led.active    { box-shadow: 0 0 10px #FC8181; }
+
+/* Risk card background states */
+.risk-card.low      { background: linear-gradient(160deg, #F0FFF4, white); }
+.risk-card.moderate { background: linear-gradient(160deg, #FFFAF0, white); }
+.risk-card.high     { background: linear-gradient(160deg, #FFF5F5, white); }
+
+/* ─── CHART ─────────────────────────────────── */
+.chart-wrap {
+  position: relative;
+  height: 220px;
+}
+
+/* ─── CONDITION EXPLAINER ───────────────────── */
+.condition-explainer { min-height: 80px; }
+
+.explainer-placeholder {
+  text-align: center;
+  padding: 30px 20px;
+  color: var(--text-light);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.condition-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.condition-row:last-child { border-bottom: none; }
+
+.cond-icon { font-size: 20px; flex-shrink: 0; margin-top: 2px; }
+
+.cond-body h4 {
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 4px;
+}
+
+.cond-body p {
+  font-size: 12px;
+  color: var(--text-mid);
+  line-height: 1.55;
+}
+
+.cond-risk-badge {
+  margin-left: auto;
+  flex-shrink: 0;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 700;
+  align-self: center;
+}
+
+.crb-low      { background: #F0FFF4; color: #276749; }
+.crb-moderate { background: #FFFAF0; color: #7B4912; }
+.crb-high     { background: #FFF5F5; color: #9B2335; }
+
+/* ─── DISEASE RISK LIST (SIDEBAR) ───────────── */
+.sidebar-note {
+  font-size: 12px;
+  color: var(--text-light);
+  margin-bottom: 14px;
+  line-height: 1.5;
+}
+
+.disease-risk-placeholder {
+  text-align: center;
+  padding: 20px;
+  color: var(--text-light);
+  font-size: 13px;
+}
+
+.disease-risk-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.disease-risk-row:last-child { border-bottom: none; }
+
+.dr-icon { font-size: 16px; flex-shrink: 0; }
+
+.dr-name {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text);
+  flex: 1;
+  line-height: 1.3;
+}
+
+.dr-badge {
+  padding: 3px 9px;
+  border-radius: 12px;
+  font-size: 10px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.drb-low      { background: #F0FFF4; color: #276749; }
+.drb-moderate { background: #FFFAF0; color: #7B4912; }
+.drb-high     { background: #FFF5F5; color: #9B2335; }
+
+/* ─── HW INFO ───────────────────────────────── */
+.hw-info-list { display: flex; flex-direction: column; gap: 8px; }
+
+.hw-info-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.hw-info-row:last-child { border-bottom: none; }
+
+.hw-info-label { color: var(--text-light); }
+.hw-info-val   { font-weight: 600; color: var(--text); }
+
+/* ─── THRESHOLD TABLE ───────────────────────── */
+.threshold-table { display: flex; flex-direction: column; gap: 6px; }
+
+.threshold-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 6px;
+  font-size: 11px;
+  padding: 7px 10px;
+  border-radius: 8px;
+}
+
+.header-row { font-weight: 700; color: var(--text-light); background: var(--cream-dark); }
+.low-row    { background: #F0FFF4; color: #276749; font-weight: 600; }
+.mod-row    { background: #FFFAF0; color: #7B4912; font-weight: 600; }
+.high-row   { background: #FFF5F5; color: #9B2335; font-weight: 600; }
+
+/* ─── RESPONSIVE ────────────────────────────── */
+@media (max-width: 1100px) {
+  .env-layout { grid-template-columns: 1fr; }
+  .env-sidebar { position: static; }
+  .reading-cards { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 600px) {
+  .reading-cards { grid-template-columns: 1fr 1fr; }
+  .env-layout { padding: 16px 5%; }
+}
