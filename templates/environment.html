@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DermaTrack | Live Environment</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='environment.css') }}">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <div class="logo">DermaTrack<span class="logo-dot"></span></div>
+  <ul>
+    <li><a href="/">Home</a></li>
+    <li><a href="/analysis">Analysis</a></li>
+    <li><a href="/environment" class="active">Environment</a></li>
+    <li><a href="/about">About</a></li>
+    <li><a href="/analysis" class="nav-cta">Try Now →</a></li>
+  </ul>
+</nav>
+
+<!-- PAGE HEADER -->
+<div class="page-header">
+  <div style="display:flex; align-items:center; gap:14px; flex-wrap:wrap;">
+    <div>
+      <h1>Live Environment Monitor</h1>
+      <p>Real-time temperature & humidity from your ESP32 sensor node — and how current conditions affect skin disease risk.</p>
+    </div>
+    <div class="hw-status-badge" id="hwStatusBadge">
+      <span class="hw-dot" id="hwDot"></span>
+      <span id="hwStatusText">Waiting for sensor…</span>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN DASHBOARD -->
+<div class="env-layout">
+
+  <!-- LEFT — LIVE READINGS + CHART -->
+  <div class="env-main">
+
+    <!-- BIG READING CARDS -->
+    <div class="reading-cards">
+
+      <div class="reading-card temp-card">
+        <div class="reading-icon">🌡️</div>
+        <div class="reading-label">Temperature</div>
+        <div class="reading-value" id="tempValue">--</div>
+        <div class="reading-unit">°C</div>
+        <div class="reading-sub" id="tempSub">Awaiting ESP32…</div>
+        <div class="reading-bar-track">
+          <div class="reading-bar-fill temp-fill" id="tempBar" style="width:0%"></div>
+        </div>
+      </div>
+
+      <div class="reading-card humid-card">
+        <div class="reading-icon">💧</div>
+        <div class="reading-label">Humidity</div>
+        <div class="reading-value" id="humidValue">--</div>
+        <div class="reading-unit">%</div>
+        <div class="reading-sub" id="humidSub">Awaiting ESP32…</div>
+        <div class="reading-bar-track">
+          <div class="reading-bar-fill humid-fill" id="humidBar" style="width:0%"></div>
+        </div>
+      </div>
+
+      <div class="reading-card heat-card">
+        <div class="reading-icon">🔥</div>
+        <div class="reading-label">Heat Index</div>
+        <div class="reading-value" id="heatValue">--</div>
+        <div class="reading-unit">°C</div>
+        <div class="reading-sub">Feels-like temperature</div>
+        <div class="reading-bar-track">
+          <div class="reading-bar-fill heat-fill" id="heatBar" style="width:0%"></div>
+        </div>
+      </div>
+
+      <div class="reading-card risk-card" id="riskCard">
+        <div class="reading-icon">🛡️</div>
+        <div class="reading-label">Overall Risk</div>
+        <div class="reading-value risk-value" id="riskValue">--</div>
+        <div class="reading-unit" id="riskUnit">skin disease risk</div>
+        <div class="reading-sub" id="riskSub">Based on temp + humidity</div>
+        <div class="risk-led-row">
+          <div class="risk-led green-led" id="ledGreen"></div>
+          <div class="risk-led yellow-led" id="ledYellow"></div>
+          <div class="risk-led red-led" id="ledRed"></div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- LIVE CHART -->
+    <div class="env-card">
+      <div class="env-card-header">
+        <h3>📈 Live Readings — Last 5 Minutes</h3>
+        <span class="last-update" id="lastUpdate">--</span>
+      </div>
+      <div class="chart-wrap">
+        <canvas id="envChart"></canvas>
+      </div>
+    </div>
+
+    <!-- WHAT THE CONDITIONS MEAN -->
+    <div class="env-card">
+      <div class="env-card-header">
+        <h3>🔬 What These Conditions Mean for Skin</h3>
+      </div>
+      <div class="condition-explainer" id="conditionExplainer">
+        <div class="explainer-placeholder">
+          <div style="font-size:36px;margin-bottom:12px;">📡</div>
+          <p>Sensor data will appear here once your ESP32 connects and begins sending readings.</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- RIGHT SIDEBAR — DISEASE RISK TABLE -->
+  <div class="env-sidebar">
+
+    <div class="env-card">
+      <div class="env-card-header">
+        <h3>🦠 Disease Risk by Condition</h3>
+      </div>
+      <p class="sidebar-note">Risk levels calculated from live temperature and humidity readings.</p>
+      <div id="diseaseRiskList">
+        <div class="disease-risk-placeholder">
+          <p>Waiting for sensor data…</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="env-card">
+      <div class="env-card-header">
+        <h3>⚙️ Hardware Node</h3>
+      </div>
+      <div class="hw-info-list">
+        <div class="hw-info-row">
+          <span class="hw-info-label">Board</span>
+          <span class="hw-info-val">ESP32</span>
+        </div>
+        <div class="hw-info-row">
+          <span class="hw-info-label">Sensor</span>
+          <span class="hw-info-val">DHT22</span>
+        </div>
+        <div class="hw-info-row">
+          <span class="hw-info-label">Display</span>
+          <span class="hw-info-val">OLED 128×64</span>
+        </div>
+        <div class="hw-info-row">
+          <span class="hw-info-label">LEDs</span>
+          <span class="hw-info-val">Green / Yellow / Red</span>
+        </div>
+        <div class="hw-info-row">
+          <span class="hw-info-label">Alert</span>
+          <span class="hw-info-val">Active Buzzer</span>
+        </div>
+        <div class="hw-info-row">
+          <span class="hw-info-label">Protocol</span>
+          <span class="hw-info-val">HTTP POST / WiFi</span>
+        </div>
+        <div class="hw-info-row">
+          <span class="hw-info-label">Interval</span>
+          <span class="hw-info-val">Every 5 seconds</span>
+        </div>
+        <div class="hw-info-row">
+          <span class="hw-info-label">Endpoint</span>
+          <span class="hw-info-val">/sensor_data</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="env-card">
+      <div class="env-card-header">
+        <h3>📊 Risk Thresholds</h3>
+      </div>
+      <div class="threshold-table">
+        <div class="threshold-row header-row">
+          <span>Level</span><span>Temp</span><span>Humidity</span>
+        </div>
+        <div class="threshold-row low-row">
+          <span>🟢 Low</span><span>&lt; 28°C</span><span>&lt; 60%</span>
+        </div>
+        <div class="threshold-row mod-row">
+          <span>🟡 Moderate</span><span>28–32°C</span><span>60–75%</span>
+        </div>
+        <div class="threshold-row high-row">
+          <span>🔴 High</span><span>&gt; 32°C</span><span>&gt; 75%</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+</div>
+
+<!-- DISCLAIMER -->
+<div class="disclaimer">
+  ⚠️ <strong>Note:</strong> Environmental risk levels are indicative and based on general dermatological research linking climate conditions to skin disease prevalence. They do not constitute medical diagnosis.
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">
+    <div class="logo">DermaTrack<span class="logo-dot"></span></div>
+    <p>AI-powered skin disease detection with real-time environmental monitoring.</p>
+  </div>
+  <div class="footer-col">
+    <h4>Navigate</h4>
+    <a href="/">Home</a>
+    <a href="/analysis">Analysis</a>
+    <a href="/environment">Environment</a>
+    <a href="/about">About</a>
+  </div>
+  <div class="footer-col">
+    <h4>Hardware</h4>
+    <a href="#">ESP32</a>
+    <a href="#">DHT22 Sensor</a>
+    <a href="#">OLED Display</a>
+    <a href="#">LED Indicators</a>
+  </div>
+</footer>
+<div class="footer-bottom">© 2025 DermaTrack · AI Skin Disease Detection · For educational use only</div>
+
+<script src="{{ url_for('static', filename='environment.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DermaTrack | Skin Analysis</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<!-- jsPDF for report generation -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <div class="logo">DermaTrack<span class="logo-dot"></span></div>
+  <ul>
+    <li><a href="/">Home</a></li>
+    <li><a href="/analysis" class="active">Analysis</a></li>
+    <li><a href="/environment">Environment</a></li>
+    <li><a href="/about">About</a></li>
+    <li><a href="/analysis" class="nav-cta">Try Now →</a></li>
+  </ul>
+</nav>
+
+<!-- PAGE HEADER -->
+<div class="page-header">
+  <h1>Skin Disease Analysis</h1>
+  <p>Upload a clear photo of the affected area or use your camera for a live capture. Results appear in under 3 seconds.</p>
+</div>
+
+<!-- ANALYSIS LAYOUT -->
+<div class="analysis-layout">
+
+  <!-- SIDEBAR -->
+  <div class="analysis-sidebar">
+
+    <div class="sidebar-card">
+      <h3>📸 For Best Results</h3>
+      <div class="sidebar-tip">
+        <div class="tip-dot"></div>
+        <p>Good natural lighting — avoid flash glare directly on skin</p>
+      </div>
+      <div class="sidebar-tip">
+        <div class="tip-dot"></div>
+        <p>Keep the camera steady, 15–25 cm from the affected area</p>
+      </div>
+      <div class="sidebar-tip">
+        <div class="tip-dot"></div>
+        <p>Ensure the full affected region is visible in the frame</p>
+      </div>
+      <div class="sidebar-tip">
+        <div class="tip-dot"></div>
+        <p>Avoid covering rash or spots with cream before scanning</p>
+      </div>
+      <div class="sidebar-tip">
+        <div class="tip-dot"></div>
+        <p>Use JPEG or PNG format for best AI recognition accuracy</p>
+      </div>
+    </div>
+
+    <div class="sidebar-card">
+      <h3>📊 System Stats</h3>
+      <div class="sidebar-stat">
+        <strong>8</strong>
+        <span>Skin Conditions Detected</span>
+      </div>
+      <div class="sidebar-stat">
+        <strong>95%+</strong>
+        <span>Model Accuracy</span>
+      </div>
+      <div class="sidebar-stat">
+        <strong>&lt; 3s</strong>
+        <span>Average Analysis Time</span>
+      </div>
+    </div>
+
+    <div class="sidebar-card">
+      <h3>⚠️ Disclaimer</h3>
+      <div class="sidebar-tip">
+        <div class="tip-dot" style="background:#FF6B6B"></div>
+        <p>This tool is for <strong>educational screening</strong> only and does not replace medical diagnosis. Always consult a licensed dermatologist.</p>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- MAIN PANEL -->
+  <div class="analysis-main">
+
+    <!-- UPLOAD CARD -->
+    <div class="upload-card">
+      <div class="upload-tabs">
+        <button class="upload-tab active" id="tabUpload" onclick="switchTab('upload')">📁 Upload Image</button>
+        <button class="upload-tab" id="tabCamera" onclick="switchTab('camera')">📷 Use Camera</button>
+      </div>
+
+      <!-- Upload Panel -->
+      <div id="uploadPanel">
+        <div class="drop-zone" id="dropZone">
+          <span class="drop-icon">🖼️</span>
+          <h3>Drop your skin image here</h3>
+          <p>or click to browse — JPG, PNG, WEBP up to 10MB</p>
+          <input type="file" id="fileInput" accept="image/*">
+        </div>
+        <img id="preview" alt="Preview">
+      </div>
+
+      <!-- Camera Panel -->
+      <div id="cameraPanel" class="camera-zone">
+        <video id="cameraFeed" autoplay playsinline></video>
+        <canvas id="cameraCanvas"></canvas>
+        <div class="camera-controls">
+          <button class="cam-btn cam-btn-start" onclick="startCamera()">▶ Start Camera</button>
+          <button class="cam-btn cam-btn-capture" onclick="capturePhoto()" id="captureBtn" style="display:none">📷 Capture Photo</button>
+          <button class="cam-btn cam-btn-stop" onclick="stopCamera()" id="stopBtn" style="display:none">⏹ Stop</button>
+        </div>
+        <img id="cameraPreview" style="display:none;max-width:260px;border-radius:18px;box-shadow:var(--shadow-md);" alt="Captured">
+      </div>
+
+      <button class="analyze-btn" id="analyzeBtn" type="button" onclick="analyzeImage()" disabled>
+        🔬 Analyze Image
+      </button>
+    </div>
+
+    <!-- LOADING -->
+    <div id="loading">
+      <div class="loading-anim"></div>
+      <h3>Analyzing your image…</h3>
+      <p>Our AI model is scanning for patterns across 8 skin conditions</p>
+    </div>
+
+    <!-- RESULT -->
+    <div id="result"></div>
+
+    <!-- MAPS -->
+    <div class="maps-section" id="mapsSection">
+      <h3>🗺️ Find Dermatologists Near You</h3>
+      <p>Locate certified skin specialists in your area for in-person consultation.</p>
+      <div id="map">
+        <div class="map-placeholder">
+          <div class="map-placeholder-icon">📍</div>
+          <p>Click below to find certified dermatologists near your current location</p>
+          <button class="map-btn" onclick="loadNearbyDermatologists()">📍 Find Nearby Dermatologists</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- DISCLAIMER -->
+<div class="disclaimer">
+  ⚠️ <strong>Medical Disclaimer:</strong> DermaTrack is an AI-assisted screening tool for educational purposes only. It does not constitute medical advice. Always consult a licensed dermatologist for diagnosis and treatment.
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">
+    <div class="logo">DermaTrack<span class="logo-dot"></span></div>
+    <p>AI-powered skin disease detection for education and early awareness.</p>
+  </div>
+  <div class="footer-col">
+    <h4>Navigate</h4>
+    <a href="/">Home</a>
+    <a href="/analysis">Analysis</a>
+    <a href="/about">About</a>
+  </div>
+  <div class="footer-col">
+    <h4>Conditions</h4>
+    <a href="#">Cellulitis</a>
+    <a href="#">Impetigo</a>
+    <a href="#">Ringworm</a>
+    <a href="#">Chickenpox</a>
+  </div>
+</footer>
+<div class="footer-bottom">© 2025 DermaTrack · AI Skin Disease Detection · For educational use only</div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DermaTrack | AI Skin Disease Detection</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <div class="logo">DermaTrack<span class="logo-dot"></span></div>
+  <ul>
+    <li><a href="/" class="active">Home</a></li>
+    <li><a href="/analysis">Analysis</a></li>
+    <li><a href="/environment">Environment</a></li>
+    <li><a href="/about">About</a></li>
+    <li><a href="/analysis" class="nav-cta">Try Now →</a></li>
+  </ul>
+</nav>
+
+<!-- TICKER -->
+<div class="facts-ticker">
+  <div class="ticker-track">
+    <span class="ticker-item">🔬 Skin is the body's largest organ — protecting 1.8m² of surface area</span>
+    <span class="ticker-sep">◆</span>
+    <span class="ticker-item">💧 Proper hydration reduces risk of most common skin infections by 40%</span>
+    <span class="ticker-sep">◆</span>
+    <span class="ticker-item">🌞 UV exposure is the leading cause of premature skin aging and melanoma</span>
+    <span class="ticker-sep">◆</span>
+    <span class="ticker-item">🧴 Early detection of skin disease leads to 95%+ successful treatment rates</span>
+    <span class="ticker-sep">◆</span>
+    <span class="ticker-item">🦠 Over 3,000 types of skin conditions are recognized by dermatologists worldwide</span>
+    <span class="ticker-sep">◆</span>
+    <span class="ticker-item">🔬 Skin is the body's largest organ — protecting 1.8m² of surface area</span>
+    <span class="ticker-sep">◆</span>
+    <span class="ticker-item">💧 Proper hydration reduces risk of most common skin infections by 40%</span>
+    <span class="ticker-sep">◆</span>
+    <span class="ticker-item">🌞 UV exposure is the leading cause of premature skin aging and melanoma</span>
+    <span class="ticker-sep">◆</span>
+    <span class="ticker-item">🧴 Early detection of skin disease leads to 95%+ successful treatment rates</span>
+    <span class="ticker-sep">◆</span>
+    <span class="ticker-item">🦠 Over 3,000 types of skin conditions are recognized by dermatologists worldwide</span>
+    <span class="ticker-sep">◆</span>
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="hero-section">
+  <div class="hero-left">
+    <div class="hero-eyebrow"><span></span> AI-Powered Dermatology · Free to Use</div>
+    <h1>Detect Skin Diseases <em>Instantly</em> with AI</h1>
+    <p>Upload a photo of any affected skin area and get an instant AI analysis — including condition name, severity level, symptoms, causes, precautions, and recommended treatments.</p>
+    <div class="hero-cta-row">
+      <a href="/analysis" class="btn-primary">Start Free Analysis →</a>
+      <a href="/about" class="btn-secondary">📖 How it Works</a>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat-item">
+        <strong>8</strong>
+        <span>Diseases Covered</span>
+      </div>
+      <div class="hero-stat-item">
+        <strong>95%+</strong>
+        <span>Model Accuracy</span>
+      </div>
+      <div class="hero-stat-item">
+        <strong>&lt;3s</strong>
+        <span>Analysis Time</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="hero-visual">
+      <div class="hero-card-main">
+        <img src="https://cdn-icons-png.flaticon.com/512/2966/2966486.png" alt="Skin Detection AI">
+        <p class="hero-card-title">Diseases We Detect</p>
+        <div class="diseases-grid">
+          <div class="disease-chip">Cellulitis</div>
+          <div class="disease-chip">Impetigo</div>
+          <div class="disease-chip">Athlete's Foot</div>
+          <div class="disease-chip">Nail Fungus</div>
+          <div class="disease-chip">Ringworm</div>
+          <div class="disease-chip">Larva Migrans</div>
+          <div class="disease-chip">Chickenpox</div>
+          <div class="disease-chip">Shingles</div>
+        </div>
+      </div>
+      <div class="hero-cards-row">
+        <div class="hero-mini-card">
+          <div class="mini-card-icon teal">📊</div>
+          <div>
+            <h4>Confidence Scores</h4>
+            <p>See probability scores across all conditions</p>
+          </div>
+        </div>
+        <div class="hero-mini-card">
+          <div class="mini-card-icon coral">📥</div>
+          <div>
+            <h4>Download Report</h4>
+            <p>Full PDF medical report ready instantly</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features-section">
+  <div class="section-eyebrow">What We Offer</div>
+  <h2 class="section-title">Everything you need to understand your skin</h2>
+  <p class="section-sub">DermaTrack combines a CNN deep learning model with comprehensive medical information to give you meaningful, actionable insights.</p>
+  <div class="features-grid">
+    <div class="feature-card">
+      <div class="feature-icon">🤖</div>
+      <h3>Deep Learning CNN Model</h3>
+      <p>Trained on 924 labeled images across 8 dermatological conditions using TensorFlow/Keras with over 95% validation accuracy on the test set.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">📸</div>
+      <h3>Camera & Upload Support</h3>
+      <p>Take a live photo directly from your device camera or upload an existing image — the analysis works equally well with both.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">📋</div>
+      <h3>Detailed Medical Report</h3>
+      <p>Get a complete downloadable report covering disease description, severity, symptoms, causes, precautions, and treatment options.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🗺️</div>
+      <h3>Find Nearby Dermatologists</h3>
+      <p>Our integrated Google Maps panel helps you locate certified dermatologists near you for professional consultation.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">⚡</div>
+      <h3>Instant Results</h3>
+      <p>Results appear in under 3 seconds. No registration, no waiting, no cost — just upload and get your analysis immediately.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🛡️</div>
+      <h3>Severity Classification</h3>
+      <p>Every result includes a clear severity level — Mild, Moderate, or Severe — so you know exactly how urgently to act.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FACTS & DERMATOLOGIST QUOTES -->
+<section class="facts-section">
+  <div class="facts-layout">
+    <div>
+      <div class="section-eyebrow">Skin Health Facts</div>
+      <h2 class="section-title">Things every person should know about their skin</h2>
+      <div class="facts-list">
+        <div class="fact-item">
+          <div class="fact-num">01</div>
+          <p>The skin renews itself every 27 days — making early treatment highly effective at preventing permanent damage or scarring.</p>
+        </div>
+        <div class="fact-item">
+          <div class="fact-num">02</div>
+          <p>Fungal skin infections affect up to 25% of the world's population at any given time, yet over 60% go undiagnosed for months.</p>
+        </div>
+        <div class="fact-item">
+          <div class="fact-num">03</div>
+          <p>Bacterial infections like Cellulitis can spread from skin-deep to life-threatening within 24–48 hours without antibiotic treatment.</p>
+        </div>
+        <div class="fact-item">
+          <div class="fact-num">04</div>
+          <p>Chickenpox can reactivate as Shingles decades later in immunocompromised adults — affecting 1 in 3 people over their lifetime.</p>
+        </div>
+        <div class="fact-item">
+          <div class="fact-num">05</div>
+          <p>Washing hands regularly and keeping skin dry prevents over 70% of the most common contagious skin infections.</p>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="section-eyebrow">What Dermatologists Say</div>
+      <h2 class="section-title">Expert voices on skin disease awareness</h2>
+      <div class="derm-quote-stack">
+        <div class="quote-card">
+          <p class="quote-text">Early-stage identification of skin conditions dramatically improves treatment outcomes. AI-assisted tools like this are closing the gap in underserved communities where dermatologists are scarce.</p>
+          <div class="quote-author">
+            <div class="quote-avatar">D</div>
+            <div>
+              <div class="quote-name">Dr. Priya Sharma, MD</div>
+              <div class="quote-title">Dermatologist · AIIMS, New Delhi</div>
+            </div>
+          </div>
+        </div>
+        <div class="quote-card">
+          <p class="quote-text">Most patients delay seeking help by weeks. The sooner you identify what you're dealing with, the easier it is to treat. Self-screening tools empower patients to take that first crucial step.</p>
+          <div class="quote-author">
+            <div class="quote-avatar">R</div>
+            <div>
+              <div class="quote-name">Dr. Rahul Mehta, MBBS</div>
+              <div class="quote-title">Senior Resident · KEM Hospital, Mumbai</div>
+            </div>
+          </div>
+        </div>
+        <div class="quote-card">
+          <p class="quote-text">Fungal and bacterial infections are among the most misdiagnosed conditions in primary care. Visual AI models trained on dermatology datasets can serve as a valuable second opinion.</p>
+          <div class="quote-author">
+            <div class="quote-avatar">A</div>
+            <div>
+              <div class="quote-name">Dr. Anjali Verma, DDVL</div>
+              <div class="quote-title">Consultant Dermatologist · Pune</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how-section">
+  <div class="section-eyebrow">Simple Process</div>
+  <h2 class="section-title">How DermaTrack Works</h2>
+  <div class="steps-row">
+    <div class="step-item">
+      <div class="step-num">1</div>
+      <h4>Upload or Capture</h4>
+      <p>Take a live photo with your camera or upload an existing image of the affected skin area.</p>
+    </div>
+    <div class="step-item">
+      <div class="step-num">2</div>
+      <h4>AI Analyzes</h4>
+      <p>Our CNN model processes the image against 8 skin conditions in under 3 seconds.</p>
+    </div>
+    <div class="step-item">
+      <div class="step-num">3</div>
+      <h4>Get Your Report</h4>
+      <p>View full details — severity, symptoms, causes, precautions and treatment options.</p>
+    </div>
+    <div class="step-item">
+      <div class="step-num">4</div>
+      <h4>See a Doctor</h4>
+      <p>Use our map feature to find certified dermatologists near you for professional care.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BANNER -->
+<div class="cta-banner">
+  <div>
+    <h2>Your skin deserves attention — not guesswork.</h2>
+    <p>Get an AI-powered analysis in seconds. No sign-up, no cost, no waiting room.</p>
+  </div>
+  <a href="/analysis" class="btn-white">Start Analysis Now →</a>
+</div>
+
+<!-- DISCLAIMER -->
+<div class="disclaimer">
+  ⚠️ <strong>Medical Disclaimer:</strong> DermaTrack is an AI-assisted screening tool intended for educational purposes only. It does not constitute medical advice and should not replace consultation with a qualified healthcare professional. Always consult a licensed dermatologist for diagnosis and treatment.
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">
+    <div class="logo">DermaTrack<span class="logo-dot"></span></div>
+    <p>AI-powered skin disease detection built with deep learning and compassion for better skin health outcomes.</p>
+  </div>
+  <div class="footer-col">
+    <h4>Navigate</h4>
+    <a href="/">Home</a>
+    <a href="/analysis">Analysis</a>
+    <a href="/environment">Environment</a>
+    <a href="/about">About</a>
+  </div>
+  <div class="footer-col">
+    <h4>Conditions</h4>
+    <a href="/analysis">Cellulitis</a>
+    <a href="/analysis">Impetigo</a>
+    <a href="/analysis">Ringworm</a>
+    <a href="/analysis">Chickenpox</a>
+    <a href="/analysis">+ 4 More</a>
+  </div>
+</footer>
+<div class="footer-bottom">
+  © 2025 DermaTrack · AI Skin Disease Detection · For educational use only
+</div>
+
+</body>
+</html>

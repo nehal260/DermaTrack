@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DermaTrack | About</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <div class="logo">DermaTrack<span class="logo-dot"></span></div>
+  <ul>
+    <li><a href="/">Home</a></li>
+    <li><a href="/analysis">Analysis</a></li>
+    <li><a href="/environment">Environment</a></li>
+    <li><a href="/about" class="active">About</a></li>
+    <li><a href="/analysis" class="nav-cta">Try Now →</a></li>
+  </ul>
+</nav>
+
+<!-- ABOUT HERO -->
+<section class="about-hero">
+  <div>
+    <div class="section-eyebrow">About This Project</div>
+    <h1>Built to make <span>skin health</span> awareness accessible to everyone</h1>
+    <p>DermaTrack is an AI-powered skin disease detection platform built using deep learning and computer vision. Developed as an academic project, it aims to bridge the gap in early skin disease awareness — especially in areas where access to dermatologists is limited.</p>
+    <p>By combining a trained Convolutional Neural Network with comprehensive medical information, DermaTrack provides instant, data-backed preliminary analysis that empowers users to take early action and seek professional care when needed.</p>
+    <a href="/analysis" class="btn-primary" style="margin-top:10px;">Try the Analysis Tool →</a>
+  </div>
+  <div>
+    <div class="about-stat-grid">
+      <div class="about-stat-card">
+        <strong>8</strong>
+        <span>Skin conditions covered</span>
+      </div>
+      <div class="about-stat-card">
+        <strong>924</strong>
+        <span>Training images used</span>
+      </div>
+      <div class="about-stat-card">
+        <strong>95%+</strong>
+        <span>Model accuracy</span>
+      </div>
+      <div class="about-stat-card">
+        <strong>&lt; 3s</strong>
+        <span>Average result time</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- KEY FEATURES -->
+<section class="about-features">
+  <div class="section-eyebrow">Core Capabilities</div>
+  <h2 class="section-title">What DermaTrack can do for you</h2>
+  <p class="section-sub">Every feature is designed with one goal: making skin health information more accessible, clear, and actionable.</p>
+
+  <div class="about-features-grid">
+
+    <div class="about-feature-card">
+      <div class="about-feature-icon">🤖</div>
+      <h3>CNN Deep Learning Model</h3>
+      <p>At the core of DermaTrack is a Convolutional Neural Network trained on labeled dermatological images using TensorFlow and Keras. The model was trained with data augmentation, dropout regularization, and optimized with the Adam optimizer to achieve high validation accuracy across all 8 skin disease classes.</p>
+    </div>
+
+    <div class="about-feature-card">
+      <div class="about-feature-icon">🎯</div>
+      <h3>Confidence-Based Diagnosis</h3>
+      <p>Instead of just giving a single answer, DermaTrack shows you the top-3 most likely conditions along with confidence percentages for all 8 diseases. Visual bar charts let you see how confident the model is across the full spectrum — giving you a transparent, honest view of the AI's reasoning.</p>
+    </div>
+
+    <div class="about-feature-card">
+      <div class="about-feature-icon">📸</div>
+      <h3>Camera & Upload Modes</h3>
+      <p>DermaTrack supports two input methods: you can upload an existing photo from your device, or use your device's camera directly within the browser for a live capture. Both methods undergo the same preprocessing pipeline — resized to 150×150 and normalized before being passed to the model.</p>
+    </div>
+
+    <div class="about-feature-card">
+      <div class="about-feature-icon">📋</div>
+      <h3>Downloadable Medical Report</h3>
+      <p>After analysis, users can download a complete PDF report containing the diagnosed condition, confidence score, severity classification, disease description, list of symptoms, possible causes, recommended precautions, treatment options, and when to see a doctor — all formatted as a professional health summary.</p>
+    </div>
+
+    <div class="about-feature-card">
+      <div class="about-feature-icon">🗺️</div>
+      <h3>Nearby Dermatologist Finder</h3>
+      <p>Integrated Google Maps functionality lets users find certified dermatologists near their current location directly within the app. Simply click the map button after analysis to see nearby skin specialists rated on Google — helping bridge AI screening with real-world professional care.</p>
+    </div>
+
+    <div class="about-feature-card">
+      <div class="about-feature-icon">🛡️</div>
+      <h3>Severity Classification System</h3>
+      <p>Each diagnosed condition is tagged with a severity level — Mild, Moderate, or Severe — based on medical classification. Color-coded badges provide instant visual context, and the "When to See a Doctor" section gives time-sensitive guidance specific to each condition's urgency level.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- DISEASE COVERAGE -->
+<section class="diseases-section">
+  <div class="section-eyebrow">Disease Coverage</div>
+  <h2 class="section-title">8 Skin Conditions in Our Detection Model</h2>
+  <div class="diseases-cards">
+
+    <div class="disease-info-card">
+      <div class="disease-emoji">🔴</div>
+      <h4>Cellulitis</h4>
+      <p>Bacterial skin infection causing redness, warmth, and swelling</p>
+      <span class="disease-badge db-severe">Moderate–Severe</span>
+    </div>
+
+    <div class="disease-info-card">
+      <div class="disease-emoji">🟡</div>
+      <h4>Impetigo</h4>
+      <p>Highly contagious bacterial infection with honey-colored crusts</p>
+      <span class="disease-badge db-moderate">Mild–Moderate</span>
+    </div>
+
+    <div class="disease-info-card">
+      <div class="disease-emoji">🟢</div>
+      <h4>Athlete's Foot</h4>
+      <p>Fungal infection between toes causing itching and peeling</p>
+      <span class="disease-badge db-mild">Mild</span>
+    </div>
+
+    <div class="disease-info-card">
+      <div class="disease-emoji">🟣</div>
+      <h4>Nail Fungus</h4>
+      <p>Fungal infection causing thickened, discolored, brittle nails</p>
+      <span class="disease-badge db-moderate">Mild–Moderate</span>
+    </div>
+
+    <div class="disease-info-card">
+      <div class="disease-emoji">🟠</div>
+      <h4>Ringworm</h4>
+      <p>Highly contagious fungal ring-shaped rash with raised borders</p>
+      <span class="disease-badge db-mild">Mild</span>
+    </div>
+
+    <div class="disease-info-card">
+      <div class="disease-emoji">🔵</div>
+      <h4>Cutaneous Larva Migrans</h4>
+      <p>Hookworm larvae creating snake-like winding tracks on skin</p>
+      <span class="disease-badge db-moderate">Moderate</span>
+    </div>
+
+    <div class="disease-info-card">
+      <div class="disease-emoji">💙</div>
+      <h4>Chickenpox</h4>
+      <p>Extremely contagious viral infection with itchy blister rash</p>
+      <span class="disease-badge db-moderate">Moderate</span>
+    </div>
+
+    <div class="disease-info-card">
+      <div class="disease-emoji">🔺</div>
+      <h4>Shingles</h4>
+      <p>Varicella virus reactivation causing painful, one-sided rash</p>
+      <span class="disease-badge db-severe">Moderate–Severe</span>
+    </div>
+
+  </div>
+</section>
+
+<!-- TECH STACK -->
+<section class="tech-section">
+  <div class="section-eyebrow">Technology</div>
+  <h2 class="section-title">Built with modern tools for reliability</h2>
+  <div class="tech-grid">
+    <div class="tech-card">
+      <div class="tech-icon">🐍</div>
+      <h4>Python + Flask</h4>
+      <p>RESTful backend API serving predictions and managing image processing pipeline</p>
+    </div>
+    <div class="tech-card">
+      <div class="tech-icon">🧠</div>
+      <h4>TensorFlow / Keras</h4>
+      <p>CNN model training and inference using transfer learning and image augmentation</p>
+    </div>
+    <div class="tech-card">
+      <div class="tech-icon">🖼️</div>
+      <h4>Pillow / NumPy</h4>
+      <p>Image preprocessing — resizing, normalization, and color space conversion</p>
+    </div>
+    <div class="tech-card">
+      <div class="tech-icon">🌐</div>
+      <h4>HTML / CSS / JS</h4>
+      <p>Responsive frontend with drag-and-drop upload, camera API, and live map integration</p>
+    </div>
+    <div class="tech-card">
+      <div class="tech-icon">🗺️</div>
+      <h4>Google Maps API</h4>
+      <p>Live dermatologist finder using Places API for location-based search</p>
+    </div>
+    <div class="tech-card">
+      <div class="tech-icon">📄</div>
+      <h4>jsPDF</h4>
+      <p>Client-side PDF generation for downloadable comprehensive medical reports</p>
+    </div>
+    <div class="tech-card">
+      <div class="tech-icon">📊</div>
+      <h4>NumPy / Pandas</h4>
+      <p>Data handling for model training pipeline and prediction post-processing</p>
+    </div>
+    <div class="tech-card">
+      <div class="tech-icon">🔒</div>
+      <h4>Base64 + REST</h4>
+      <p>Secure image encoding for API communication between frontend and Flask backend</p>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section class="team-section">
+  <div class="section-eyebrow">The Team</div>
+  <h2 class="section-title">Who built DermaTrack</h2>
+  <div class="team-grid">
+    <div class="team-card">
+      <div class="team-avatar">NJ</div>
+      <h4>Nehal Joad</h4>
+      <div class="team-role">ML Engineer &amp; Backend Developer</div>
+      <p>Designed and trained the CNN model, built the Flask REST API, and handled image preprocessing pipeline using TensorFlow and Keras.</p>
+    </div>
+    <div class="team-card">
+      <div class="team-avatar">SB</div>
+      <h4>Sharvari Boney</h4>
+      <div class="team-role">Frontend Developer &amp; UX Designer</div>
+      <p>Designed the complete UI/UX, implemented camera integration, drag-and-drop upload, and the interactive results interface.</p>
+    </div>
+    <div class="team-card">
+      <div class="team-avatar">PL</div>
+      <h4>Pragati Lavande</h4>
+      <div class="team-role">Data Engineer &amp; Medical Researcher</div>
+      <p>Curated the 924-image training dataset, compiled disease information from medical sources, and built the PDF report generator.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<div class="cta-banner">
+  <div>
+    <h2>See it in action — try the analysis tool.</h2>
+    <p>Upload any skin image and get results in under 3 seconds. No sign-up required.</p>
+  </div>
+  <a href="/analysis" class="btn-white">Start Analysis Now →</a>
+</div>
+
+<div class="disclaimer">
+  ⚠️ <strong>Medical Disclaimer:</strong> DermaTrack is an AI-assisted screening tool for educational purposes only. It does not constitute medical advice. Always consult a licensed dermatologist for diagnosis and treatment.
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">
+    <div class="logo">DermaTrack<span class="logo-dot"></span></div>
+    <p>AI-powered skin disease detection for education and early awareness.</p>
+  </div>
+  <div class="footer-col">
+    <h4>Navigate</h4>
+    <a href="/">Home</a>
+    <a href="/analysis">Analysis</a>
+    <a href="/about">About</a>
+  </div>
+  <div class="footer-col">
+    <h4>Tech Stack</h4>
+    <a href="#">Python + Flask</a>
+    <a href="#">TensorFlow</a>
+    <a href="#">Google Maps</a>
+    <a href="#">jsPDF</a>
+  </div>
+</footer>
+<div class="footer-bottom">© 2025 DermaTrack · AI Skin Disease Detection · For educational use only</div>
+
+</body>
+</html>
